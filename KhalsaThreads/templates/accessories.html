@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessories | Khalsa Threads</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    background: rgb(34,36,43);
+    color:#f0ffff;
+}
+
+/* Header */
+.header{
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.header a{
+    text-decoration:none;
+    color:#8bc34a;
+    border:1.5px solid #8bc34a;
+    padding:8px 20px;
+    border-radius:6px;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.header a:hover{
+    background:#8bc34a;
+    color:#000;
+    box-shadow: 0 0 12px rgba(139,195,74,0.6);
+    transform: translateY(-2px);
+}
+
+.header h2{
+    font-weight:600;
+}
+
+.header a{
+    text-decoration:none;
+    color:#8bc34a;
+    border:1.5px solid #8bc34a;
+    padding:8px 20px;
+    border-radius:6px;
+}
+
+/* Section */
+.section{
+    padding:60px;
+    text-align:center;
+}
+
+.section h1{
+    margin-bottom:40px;
+    font-size:32px;
+}
+
+/* Grid */
+.accessories-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:30px;
+}
+
+/* Card */
+.card{
+    background: rgb(21,21,32);
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* .header a:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+} */
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* Image */
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+/* Text */
+.card h3{
+    margin-bottom:8px;
+    color:#8bc34a;
+}
+
+.card p{
+    font-size:14px;
+    opacity:0.8;
+    margin-bottom:15px;
+}
+
+/* Button */
+.card button{
+    background:transparent;
+    border:1.5px solid #8bc34a;
+    color:#8bc34a;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+/* .btn {
+    /* /* background: transparent; */
+    /* border: 1.5px solid #8bc34a;
+    color: #8bc34a;
+    transition: all 0.3s ease;
+} */
+
+/* .btn:hover {
+    background: #8bc34a;
+    color: #000;
+    box-shadow: 0 0 10px rgba(139,195,74,0.5); */
+
+.card button:hover{
+    background:#8bc34a;
+    color:black;
+    box-shadow:0 0 10px rgba(139,195,74,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h2>Accessories</h2>
+    <a href="{% url 'index' %}">Home</a>
+</div>
+
+<!-- Section -->
+<section class="section">
+    <h1>Essential Sikh Accessories</h1>
+
+    <div class="accessories-grid">
+
+        <div class="card">
+            <img src="https://i.etsystatic.com/33825228/r/il/6eb799/5623621599/il_1080xN.5623621599_bnrk.jpg" alt="Kangha">
+            <h3>Kangha</h3>
+            <p>Traditional wooden comb for daily use</p>
+            <button>
+                <a href="{% url 'order_form2' %}">Order Now</a>
+            </button>
+        </div>
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/38/0b/24/380b24c68d704d3d4dddbde8e58ad361.jpg" alt="Patka">
+            <h3>Patka</h3>
+            <p>Soft & comfortable patkas for kids</p>
+            <button>
+                <a href="{% url 'order_form2' %}">Order Now</a>
+            </button>
+            <!-- <button>Order Now</button> -->
+        </div>
+        
+        <div class="card">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.NGBddCeAEb4rJys-kBU7MAHaHa?pid=ImgDet&w=184&h=184&c=7&dpr=1.3&o=7&rm=3" alt="Pins">
+            <h3>Turban Pins</h3>
+            <p>Secure & stylish turban pins</p>
+            <button>
+                <a href="{% url 'order_form2' %}">Order Now</a>
+            </button>
+            <!-- <button>Order Now</button> -->
+        </div>
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/01/3c/0b/013c0bd7b1ff61b87fcd8d74da29d1cb.jpg" alt="Salai/Baaj">
+            <h3>Salai/Baaj</h3>
+            <p>Designer Salai</p>
+            <button>
+                <a href="{% url 'order_form2' %}">Order Now</a>
+            </button>
+            <!-- <button>Order Now</button> -->
+        </div>
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/61DTkISKapL._AC_UL480_FMwebp_QL65_.jpg" alt="Beard Brush">
+            <h3>Beard Brush</h3>
+            <p>Smooth Bristtles Brush</p>
+            <button>
+                <a href="{% url 'order_form2' %}">Order Now</a>
+            </button>
+            <!-- <button>Order Now</button> -->
+        </div>
+        <div class="card">
+            <img src="data:image/webp;base64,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" alt="Beard Spray">
+            <h3>Beard Spray</h3>
+            <p>Spray to nourish your beard</p>
+            <button>
+                <a href="{% url 'order_form2' %}">Order Now</a>
+            </button>
+            <!-- <button>Order Now</button> -->
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

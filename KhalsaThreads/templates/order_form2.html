@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Accessories</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: rgb(34, 36, 43);
+    color:white;
+}
+
+.form-box{
+    background: rgb(21, 21, 32);
+    padding: 30px;
+    width: 360px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-box input,
+.form-box select{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:4px;
+    font-size:14px;
+}
+
+.form-box input:focus,
+.form-box select:focus{
+    outline:2px solid #8bc34a;
+}
+
+.price-box{
+    background: rgba(255,255,255,0.05);
+    padding:10px;
+    border-radius:4px;
+    text-align:center;
+    font-weight:600;
+    color:#8bc34a;
+    margin-bottom:15px;
+}
+
+.form-box button{
+    width:100%;
+    padding:10px;
+    background:#8bc34a;
+    border:none;
+    border-radius:4px;
+    color:black;
+    font-weight:600;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Order Accessories</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- PRODUCT -->
+        <select name="product_name" id="product"  onchange="handleProduct()" required>
+
+            <option value="">Select Product</option>
+            <option value="patka">Patka</option>
+            <option value="salai">Salai</option>
+            <option value="kangha">Kangha</option>
+            <option value="pins">Pins</option>
+            <option value="beard_brush">Beard Brush</option>
+            <option value="beard_spray">Beard Spray</option>
+        </select>
+
+        <!-- COLOR (ONLY FOR PATKA) -->
+        <input type="text" name="color" id="color" placeholder="Color" style="display:none;">
+
+        <!-- QUANTITY -->
+        <input type="number" name="quantity" id="quantity"
+               placeholder="Quantity" min="1"
+               style="display:none;"
+               oninput="calculatePrice()">
+
+        <!-- TOTAL PRICE -->
+        
+        <!-- CUSTOMER INFO -->
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <input type="text" name="city" placeholder="City" required>
+        <input type="text" name="pincode" placeholder="Pincode" required>
+        <div class="price-box" id="totalPrice">Total: ₹0</div>
+        <input type="hidden" name="price" id="priceValue">
+
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+<script>
+function handleProduct() {
+    const product = document.getElementById("product").value;
+    const color = document.getElementById("color");
+    const qty = document.getElementById("quantity");
+
+    color.style.display = "none";
+    qty.style.display = "none";
+    qty.value = "";
+
+    if (product === "patka") {
+        color.style.display = "block";
+        qty.style.display = "block";
+    } else if (product) {
+        qty.style.display = "block";
+    }
+
+    calculatePrice();
+}
+
+function calculatePrice() {
+    const product = document.getElementById("product").value;
+    const qty = parseInt(document.getElementById("quantity").value) || 0;
+
+    let rate = 0;
+
+    if (product === "patka") rate = 40;
+    if (product === "salai") rate = 30;
+    if (product === "kangha") rate = 50;
+    if (product === "pins") rate = 1;
+    if (product === "beard_brush") rate = 150;
+    if (product === "beard_spray") rate = 250;
+
+    const total = rate * qty;
+
+    document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+    document.getElementById("priceValue").value = total;
+}
+</script>
+
+</body>
+</html>

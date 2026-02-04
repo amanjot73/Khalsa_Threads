@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turban Cloth - Khalsa Threads</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+.header{
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.header a{
+    text-decoration:none;
+    color:#8bc34a;
+    border:1.5px solid #8bc34a;
+    padding:8px 20px;
+    border-radius:6px;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.header a:hover{
+    background:#8bc34a;
+    color:#000;
+    box-shadow: 0 0 12px rgba(139,195,74,0.6);
+    transform: translateY(-2px);
+}
+
+.header h2{
+    font-weight:600;
+}
+
+.header a{
+    text-align: center;
+    text-decoration:none;
+    color:#8bc34a;
+    border:1.5px solid #8bc34a;
+    padding:8px 20px;
+    border-radius:6px;
+}
+
+body{
+    background: rgb(34, 36, 43);
+    color: white;
+    padding: 60px;
+}
+
+/* Page heading */
+.page-title{
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+}
+
+/* Section styling */
+.section{
+    margin-bottom: 60px;
+}
+
+.section h2{
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Grid */
+.color-grid{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Color card */
+.color-card{
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+    display: flex;
+    align-items: end;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+}
+
+.color-card:hover{
+    transform: translateY(-6px);
+}
+
+/* Dark colors */
+.black{ background:#111; }
+.navy{ background:#1c2331; }
+.maroon{ background:#4a1c1c; }
+.bottle-green{ background:#0f3d2e; }
+.charcoal { background:#2B2B2B; }
+.midnight-blue { background:#0B1C2D; }
+.deep-purple { background:#2a163d; }
+.wine { background:#5a1a2b; }
+.forest-green { background:#0f2e1f; }
+.rust { background:#6b2e1a; }
+.dark-teal { background:#0f3b3b; }
+.ash-grey { background:#3a3a3a; }
+
+
+/* Light colors */
+.white{ background:#f5f5f5; color:black; }
+.cream{ background:#f3e9d2; color:black; }
+.sky{ background:#199dd6; color:black; }
+.peach{ background:#e6551c; color:black; }
+.lavender{ background:#a072e6;color: black;}
+.ivory{ background:#e8c785;color: black;}
+.sand{ background:#e0c89e;color: black;}
+.mint{ background:#65e8a9;color: black;}
+.baby-pink{ background:#ec7e92;color: black;}
+/* .soft-grey{ background:#df8080;color: black;} */
+
+</style>
+</head>
+
+<body>
+
+    <div class="header">
+    <h2>Colors</h2>
+    <a href="{% url 'index' %}">Home</a>
+</div>
+</div>
+<!-- DARK COLORS -->
+ <hr>
+<div class="section">
+    <h2>Dark Shades</h2>
+    <div class="color-grid">
+        <div class="color-card black" onclick="location.href='{% url 'order_form' %}?color=Black'">Black</div>
+        <div class="color-card navy" onclick="location.href='{% url 'order_form' %}?color=Navy Blue'">Navy Blue</div>
+        <div class="color-card maroon" onclick="location.href='{% url 'order_form' %}?color=Maroon'">Maroon</div>
+        <div class="color-card bottle-green" onclick="location.href='{% url 'order_form' %}?color=Bottle Green'">Bottle Green</div>
+        <div class="color-card charcoal" onclick="location.href='{% url 'order_form' %}?color=Charcoal'">Charcoal</div>
+        <div class="color-card midnight-blue" onclick="location.href='{% url 'order_form' %}?color=Midnight-blue'">Midnight Blue</div>
+        <div class="color-card wine" onclick="location.href='{% url 'order_form' %}?color=Wine'">Wine</div>
+        <div class="color-card deep-purple" onclick="location.href='{% url 'order_form' %}?color=Deep-purple'">Deep Purple</div>
+        <div class="color-card forest-green" onclick="location.href='{% url 'order_form' %}?color=Forest-green'">Forest Green</div>
+        <div class="color-card rust" onclick="location.href='{% url 'order_form' %}?color=Rust'">Rust</div>
+        <div class="color-card dark-teal" onclick="location.href='{% url 'order_form' %}?color=Dark%20Teal'">Dark Teal</div>
+        <div class="color-card ash-grey" onclick="location.href='{% url 'order_form' %}?color=Ash%20Grey'">Ash Grey</div>
+        <!-- Dark -->
+
+<!-- Light -->
+
+</div>
+</div>
+<hr>
+<!-- LIGHT COLORS -->
+<div class="section">
+    <h2>Light Shades</h2>
+    <div class="color-grid">
+        <div class="color-card white" onclick="location.href='{% url 'order_form' %}?color=White'">White</div>
+        <div class="color-card cream" onclick="location.href='{% url 'order_form' %}?color=Cream'">Cream</div>
+        <div class="color-card sky" onclick="location.href='{% url 'order_form' %}?color=Sky%20Blue'">Sky Blue</div>
+        <div class="color-card peach" onclick="location.href='{% url 'order_form' %}?color=Peach'">Peach</div>
+        <div class="color-card ivory" onclick="location.href='{% url 'order_form' %}?color=Ivory'">Ivory</div>
+        <div class="color-card mint" onclick="location.href='{% url 'order_form' %}?color=Mint'">Mint</div>
+        <div class="color-card lavender" onclick="location.href='{% url 'order_form' %}?color=Lavender'">Lavender</div>
+        <div class="color-card baby-pink" onclick="location.href='{% url 'order_form' %}?color=Baby%20Pink'">Baby Pink</div>
+        <div class="color-card sand" onclick="location.href='{% url 'order_form' %}?color=Sand'">Sand</div>
+    </div>
+</div>
+
+</body>
+</html>

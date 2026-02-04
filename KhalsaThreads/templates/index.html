@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khalsa Threads</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body, html{
+    height:100%;
+    background-color: gray;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Background video */
+.hero-video{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Dark overlay */
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index:-1;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    position:absolute;
+    top:0;
+    width:100%;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color: rgb(237, 223, 223);
+    z-index: 2;
+}
+
+.navbar a{
+    color:rgb(250, 248, 248);
+    text-decoration:none;
+    margin-left:20px;
+    font-size:15px;
+}
+
+/* ================= DROPDOWN ================= */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 180px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 12px 16px;
+    color: black;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background: #f2f2f2;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropbtn:hover {
+    color: #8bc34a;
+}
+
+/* ================= HERO CONTENT ================= */
+.hero-content{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color: white;
+    z-index: 1;
+}
+
+.hero-content h2{
+    font-size:22px;
+    letter-spacing:2px;
+    opacity:0.9;
+}
+
+.hero-content h1{
+    font-size:52px;
+    font-weight:600;
+    max-width:800px;
+    margin-top:10px;
+}
+
+.hero-content button{
+    margin-top:25px;
+    padding:14px 32px;
+    border:none;
+    border-radius:30px;
+    background:#8bc34a;
+    color:black;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.hero-content p{
+    margin-top:40px;
+    opacity:0.6;
+    font-size:13px;
+}
+
+/* ================= SHOP SECTION ================= */
+.shop-section {
+    padding: 80px 60px;
+    background: rgb(34, 36, 43);
+    text-align: center;
+    color: white;
+}
+
+.shop-title {
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.shop-categories {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.category-card {
+    background: rgb(21, 21, 32);
+    width: 280px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.category-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.category-card button {
+    padding: 10px 24px;
+    border-radius: 20px;
+    border: none;
+    background: #8bc34a;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-card button a{
+    text-decoration:none;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <!-- 🔁 REPLACE VIDEO LINK BELOW -->
+    <video autoplay muted loop playsinline class="hero-video">
+    <source src="{% static 'videos/bg.mp4' %}" type="video/mp4">
+</video>
+
+
+    <div class="navbar">
+        <div><strong>Khalsa Threads</strong></div>
+        <div>
+            <a href="#">Home</a>
+
+            <div class="dropdown">
+                <a href="#" class="dropbtn">Shop ▾</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'turban_cloth' %}">Turban Clothes</a>
+                    <a href="{% url 'accessories' %}">Accessories</a>
+                </div>
+            </div>
+
+            <a href="{% url 'my_orders' %}">My Orders</a>
+
+            <div class="dropdown">
+                <a href="#" class="dropbtn">Login ▾</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'login' %}">Users</a>
+                    <a href="{% url 'register' %}">Register</a>
+                    <a href="{% url 'admins' %}">Admin</a>
+                </div>
+            </div>
+
+            <a href="{% url 'about' %}">About</a>
+        </div>
+    </div>
+
+    <div class="hero-content">
+        <h2>"ਸਾਬਤ ਸੂਰਤ ਦਸਤਾਰ ਸਿਰਾਂ"</h2>
+        <h1>Discover the Best Turban Cloth & Accessories</h1>
+        <button>Shop Now</button>
+        <p>↓ Scroll to explore</p>
+    </div>
+
+</section>
+
+<section class="shop-section">
+    <h2 class="shop-title">Shop by Category</h2>
+
+    <div class="shop-categories">
+        <div class="category-card">
+            <h3>Turban Cloth</h3>
+            <p>Premium fabrics for everyday & special occasions</p>
+            <button><a href="{% url 'turban_cloth' %}">Explore</a></button>
+        </div>
+
+        <div class="category-card">
+            <h3>Accessories</h3>
+            <p>Kangha, Patka, Pins & more essentials</p>
+            <button><a href="{% url 'accessories' %}">Explore</a></button>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
